@@ -1,0 +1,97 @@
+:root {
+  --rose: #d9628b;
+  --text: #6b3a4d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  /* Soft pink wash on top of the wallpaper.
+     Put your image at images/wallpaper.jpg.
+     If it's missing, the pink gradient still shows. */
+  background:
+    linear-gradient(rgba(255, 248, 243, 0.45), rgba(251, 211, 226, 0.45)),
+    url('images/candles1.jpg') center / cover no-repeat fixed,
+    linear-gradient(160deg, #fff8f3, #ffe3ec 60%, #fbd3e2);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.small {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(3.5rem, 14vw, 7rem);
+  color: var(--rose);
+  margin: 8px 0;
+  text-shadow: 0 2px 16px rgba(255, 255, 255, 0.7);
+}
+
+.tagline {
+  font-size: 1.2rem;
+}
+
+.hero { position: relative; z-index: 1; }
+
+.party {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Balloons */
+.balloon {
+  position: absolute;
+  bottom: -140px;
+  width: 60px;
+  height: 75px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity: 0.9;
+  animation: rise linear forwards;
+}
+
+.balloon::after { /* string */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 50px;
+  background: rgba(107, 58, 77, 0.5);
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  bottom: -20px;
+  width: 8px;
+  height: 14px;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translate(var(--drift), -125vh) rotate(var(--spin));
+    opacity: 0.9;
+  }
+}
