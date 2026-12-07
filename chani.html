@@ -8,10 +8,10 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>chani</title>
+  <title>from yours truly :3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Courgette&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="candles.css">
 </head>
 <body class="unlocked">
@@ -19,8 +19,63 @@
 
   <button class="back-btn" id="backBtn">click to go back beb</button>
 
-  <main class="hero">
-    <h1>us</h1>
+  <main class="hero chani">
+
+    <!-- LEFT: the letter. Type your message inside the paragraphs. -->
+    <div class="letter pop" style="--d: 0.8s">
+      <p>hey my princess (:</p>
+      <p>I hope you are having an amazing 19th birthday. you're almost reaching unc status babe... BUT ANYWAYS, I just want you to know how grateful I am to be with you. especially in special moments like this where you as a person have reached a significant milestone.</p>
+      <p>You are full of genuine happiness whenever I spend time with you. Your true beauty is your personality and smile. However, im not gonna disregard the times where I sat there to admire your beauty (oh and your funny tiktoks which I find so adorable).</p>
+      <p>I know you're in the Philipphines right now and I hope you are having a great time there. Your family loves you so much; having such a loving, caring, and truly beautiful daughter is what a family yearns for now adays. And me? well I'm so happy to spend my future with you.</p>
+      <p>from the one who loves you more than anyone,<br>chani xoxo</p>
+    </div>
+
+    <!-- RIGHT: title, envelope, handwritten note -->
+    <div class="chani-right">
+      <h2 class="chani-title pop" style="--d: 2s">HAPPY 19th! &lt;3</h2>
+
+      <div class="env-wrap pop" style="--d: 3.2s">
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+
+          <div class="env-card" id="giftCard">
+            <p>because you love valorant so much, i got something for you... heh...</p>
+
+            <div class="flip">
+              <div class="flip-inner">
+
+                <!-- FRONT: your gift card png (images/giftcard.png) -->
+                <div class="face face-front">
+                  <span>gift card</span>
+                  <img src="images/giftcard.png" alt="gift card"
+                       onload="this.previousElementSibling.remove()"
+                       onerror="this.remove()">
+                </div>
+
+                <!-- BACK: the code -->
+                <div class="face face-back">
+                  <span class="code-label">redeem in val baby (:</span>
+                  <span class="code" id="giftCode">XXXX-XXXX-XXXX</span>
+                  <button class="copy-btn" id="copyBtn" type="button">click me beb</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="env-pocket"></div>
+          <div class="env-flap"></div>
+        </div>
+      </div>
+
+      <div class="note pop" style="--d: 4.4s">
+        <span class="note-ph">WHERE I HANDWRITE MY NOTE</span>
+        <img src="images/handwritten.png" alt=""
+             onload="this.parentElement.classList.add('has-img')"
+             onerror="this.remove()">
+      </div>
+    </div>
+
   </main>
 
   <script src="music.js"></script>
@@ -28,6 +83,35 @@
     const bgm = document.getElementById('bgm');
     playMusic(bgm);
 
+    const envelope = document.getElementById('envelope');
+    const giftCard = document.getElementById('giftCard');
+
+    // Click the envelope to open or close it
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      if (!envelope.classList.contains('open')) giftCard.classList.remove('flipped');
+    });
+
+    // Once the envelope is open, clicking the card flips it
+    giftCard.addEventListener('click', e => {
+      if (!envelope.classList.contains('open')) return;
+      e.stopPropagation();
+      giftCard.classList.toggle('flipped');
+    });
+
+    // Copy the code
+    document.getElementById('copyBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      const btn = e.target;
+      const code = document.getElementById('giftCode').textContent.trim();
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'copied!';
+        setTimeout(() => { btn.textContent = 'copy code'; }, 1500);
+      }).catch(() => {});
+    });
+
+    // Fade out and go back to the cards page
     document.getElementById('backBtn').addEventListener('click', () => {
       document.body.classList.add('leaving');
       fadeTo(bgm, 0, 1200);

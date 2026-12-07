@@ -396,3 +396,554 @@ h1 {
   .card { width: 210px; }
   .card-art { height: 250px; }
 }
+
+/* ---- chani.html ---- */
+.chani {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: clamp(30px, 6vw, 90px);
+  padding: 90px 24px 40px;
+}
+
+/* Everything fades in one by one (delay set in the HTML) */
+.pop {
+  opacity: 0;
+  animation: fadeIn 1.8s ease var(--d, 1s) forwards;
+}
+
+/* ---- The letter (lined paper) ---- */
+.letter {
+  width: min(420px, 90vw);
+  min-height: 560px;
+  padding: 34px 38px;
+  border-radius: 6px;
+  background-color: #fffaf3;
+  background-image: repeating-linear-gradient(
+    transparent 0 33px,
+    rgba(247, 168, 192, 0.4) 33px 34px
+  );
+  box-shadow: 0 14px 40px rgba(217, 98, 139, 0.3);
+  text-align: left;
+  font-family: 'Courgette', cursive;
+  font-size: 1.05rem;
+  line-height: 34px;
+  color: var(--text);
+}
+
+.letter p { margin: 0 0 34px; }
+
+/* To use your chaniletter.jpeg instead: add class "has-bg" to the letter div,
+   i.e. <div class="letter has-bg pop" ...>. Adjust aspect-ratio and padding
+   until your text sits nicely on the template. */
+.letter.has-bg {
+  background: url('images/chaniletter.jpeg') center / 100% 100% no-repeat;
+  box-shadow: none;
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+  padding: 18% 14%;
+}
+
+/* ---- Right column ---- */
+.chani-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(460px, 90vw);
+}
+
+.chani-title {
+  font-family: 'Rubik Spray Paint', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  color: var(--rose);
+  text-shadow: 0 2px 16px rgba(255, 255, 255, 0.7);
+}
+
+/* ---- Envelope that unfolds ---- */
+.env-wrap { padding-top: 120px; }   /* room for the card to slide up */
+
+.envelope {
+  position: relative;
+  width: min(340px, 80vw);
+  height: 220px;
+  perspective: 900px;
+  cursor: pointer;
+  animation: float 5s ease-in-out infinite;
+}
+
+.envelope.open { animation: none; }
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: #e8849f;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(217, 98, 139, 0.35);
+  z-index: 1;
+}
+
+.env-card {
+  position: absolute;
+  left: 7%;
+  top: 6%;
+  width: 86%;
+  height: 88%;
+  padding: 18px;
+  background: #fffaf3;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Courgette', cursive;
+  font-size: 1rem;
+  color: var(--text);
+  z-index: 2;
+  transition: transform 0.9s ease 0.35s;
+}
+
+.envelope.open .env-card { transform: translateY(-62%); }
+
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  background: #f7a8c0;
+  border-radius: 0 0 8px 8px;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  background: #ee94ad;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.7s ease, z-index 0s 0.35s;
+  z-index: 4;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* ---- Handwritten note (your png goes in images/handwritten.png) ---- */
+.note {
+  width: 100%;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.note:not(.has-img) {
+  border: 2px dashed rgba(217, 98, 139, 0.5);
+  border-radius: 10px;
+  color: rgba(107, 58, 77, 0.55);
+}
+
+.note.has-img .note-ph { display: none; }
+
+@media (max-width: 800px) {
+  .chani { justify-content: flex-start; padding-top: 90px; }
+  .letter { min-height: 480px; padding: 34px 28px; }
+}
+
+/* ---- chani.html: bigger, fills the page ---- */
+.chani {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(30px, 5vw, 80px);
+  padding: 90px 4vw 40px;
+}
+
+/* Letter */
+.letter {
+  width: min(600px, 46vw);
+  min-height: 78vh;
+  padding: 44px 48px;
+  font-size: 1.25rem;
+  line-height: 40px;
+  background-image: repeating-linear-gradient(
+    transparent 0 39px,
+    rgba(247, 168, 192, 0.4) 39px 40px
+  );
+}
+
+.letter p { margin: 0 0 40px; }
+
+/* If you use your chaniletter.jpeg (class "has-bg") */
+.letter.has-bg {
+  width: auto;
+  max-width: 46vw;
+  height: 82vh;
+  min-height: 0;
+}
+
+/* Right column */
+.chani-right {
+  width: min(600px, 46vw);
+  gap: 30px;
+}
+
+.chani-title {
+  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+}
+
+/* Envelope */
+.env-wrap { padding-top: 170px; }
+
+.envelope {
+  width: min(480px, 80vw);
+  height: 310px;
+}
+
+.env-card {
+  font-size: 1.25rem;
+  padding: 24px;
+}
+
+/* Handwritten note */
+.note { min-height: 150px; }
+
+/* Phones and narrow windows: stack and shrink */
+@media (max-width: 900px) {
+  .chani {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .letter {
+    width: 90vw;
+    min-height: 480px;
+    padding: 34px 28px;
+    font-size: 1.1rem;
+  }
+
+  .letter.has-bg {
+    width: 90vw;
+    max-width: 90vw;
+    height: auto;
+  }
+
+  .chani-right { width: 90vw; }
+
+  .env-wrap { padding-top: 140px; }
+
+  .envelope {
+    width: min(380px, 80vw);
+    height: 250px;
+  }
+}
+
+/* ---- Envelope card: note on top, flippable gift card below ---- */
+.env-card {
+  top: 0;
+  left: 7%;
+  width: 86%;
+  height: 100%;
+  padding: 16px 16px 20px;
+  background: #fffaf3;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.env-card > p {
+  flex: none;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Slide far enough out that the whole card is visible */
+.envelope.open .env-card { transform: translateY(-85%); }
+.env-wrap { padding-top: 280px; }
+
+/* ---- Flip ---- */
+.flip {
+  flex: 1;
+  min-height: 0;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.env-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.face-front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f7a8c0, #d9628b);
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.face-front img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.face-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  text-align: center;
+  background: #fff;
+  border: 2px solid #f7a8c0;
+}
+
+.code-label {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.code {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3.2vw, 1.8rem);
+  letter-spacing: 3px;
+  color: var(--rose);
+  word-break: break-all;
+}
+
+.copy-btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Hint under the envelope, shown once it's open */
+.env-caption {
+  max-width: 480px;
+  margin: 20px auto 0;
+  text-align: center;
+  font-family: 'Courgette', cursive;
+  font-size: 1.1rem;
+  color: var(--text);
+  opacity: 0;
+  transition: opacity 0.6s ease 0.6s;
+}
+
+.env-caption small { opacity: 0.7; }
+.envelope.open + .env-caption { opacity: 1; }
+
+@media (max-width: 900px) {
+  .env-wrap { padding-top: 235px; }
+}
+
+/* ---- memories.html ---- */
+.memories {
+  justify-content: flex-start;
+  padding: 90px 4vw 50px;
+  gap: 5vh;
+}
+
+/* Top section */
+.mem-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 90px);
+  width: 100%;
+}
+
+.mem-center {
+  text-align: center;
+  max-width: 600px;
+}
+
+.mem-large {
+  font-family: 'Rubik Spray Paint', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  color: var(--rose);
+  text-shadow: 0 2px 16px rgba(255, 255, 255, 0.7);
+}
+
+.mem-medium {
+  margin-top: 14px;
+  font-size: clamp(1.2rem, 2.6vw, 1.9rem);
+  line-height: 1.45;
+}
+
+/* Small tilted pngs */
+.mem-small {
+  width: clamp(110px, 14vw, 200px);
+  aspect-ratio: 3 / 4;
+  border: 6px solid #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffe3ec, #f7a8c0);
+  box-shadow: 0 10px 28px rgba(217, 98, 139, 0.3);
+  opacity: 0;
+  transform: rotate(var(--tilt, 0deg));
+  animation: cardIn 1.8s ease var(--d, 2s) forwards;
+}
+
+.mem-small img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Bottom row of three boxes */
+.mem-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(20px, 4vw, 60px);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.mem-box {
+  position: relative;
+  width: min(380px, 28vw);
+  aspect-ratio: 1 / 1.05;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffe3ec, #f7a8c0);
+  box-shadow: 0 12px 34px rgba(217, 98, 139, 0.3);
+  opacity: 0;
+  animation: cardIn 1.8s ease var(--d, 4s) forwards;
+}
+
+.mem-box img,
+.mem-box video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Videos */
+.mem-video { cursor: pointer; }
+
+.play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--rose);
+  font-size: 1.6rem;
+  padding-left: 5px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.mem-video:hover .play-btn { transform: scale(1.08); }
+
+.mem-video.playing .play-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Phones and narrow windows */
+@media (max-width: 800px) {
+  .mem-top { flex-wrap: wrap; }
+  .mem-center { order: -1; width: 100%; }
+  .mem-small { width: 38vw; }
+  .mem-box { width: min(340px, 88vw); }
+}
+
+/* ---- memories.html: more breathing room ---- */
+.memories {
+  padding: 110px 6vw 90px;
+  gap: 12vh;                      /* space between the top section and the three boxes */
+}
+
+/* Top section */
+.mem-top {
+  gap: clamp(40px, 9vw, 160px);   /* space between the small pngs and the text */
+}
+
+.mem-center {
+  max-width: 680px;
+}
+
+.mem-medium {
+  margin-top: 32px;               /* space between large and medium text */
+  line-height: 1.9;               /* space between the two medium lines */
+}
+
+/* Bottom row */
+.mem-row {
+  gap: clamp(40px, 7vw, 120px);   /* space between the three boxes */
+  margin-top: 2vh;
+}
+
+/* Boxes a touch smaller so the gaps have room */
+.mem-box {
+  width: min(340px, 26vw);
+}
+
+.mem-small {
+  width: clamp(110px, 13vw, 190px);
+}
+
+@media (max-width: 800px) {
+  .memories {
+    padding: 100px 6vw 70px;
+    gap: 7vh;
+  }
+
+  .mem-top { gap: 36px; }
+  .mem-row { gap: 40px; }
+  .mem-box { width: min(340px, 88vw); }
+  .mem-small { width: 36vw; }
+}

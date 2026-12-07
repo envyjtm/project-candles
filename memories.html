@@ -11,7 +11,7 @@
   <title>memories</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Courgette&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="candles.css">
 </head>
 <body class="unlocked">
@@ -19,8 +19,42 @@
 
   <button class="back-btn" id="backBtn">click to go back beb</button>
 
-  <main class="hero">
-    <h1>memories</h1>
+  <main class="hero memories">
+
+    <!-- TOP: small tilted pngs either side of the text -->
+    <div class="mem-top">
+      <div class="mem-small" style="--tilt: -6deg; --d: 2.5s">
+        <img src="images/flowers.jpg" alt="" onerror="this.remove()">
+      </div>
+
+      <div class="mem-center">
+        <h2 class="mem-large pop" style="--d: 0.5s">our memories together!</h2>
+        <p class="mem-medium pop" style="--d: 1.5s">hai baby welcome to our memories :3<br>our memories together are truly amazing, so I'd like to share them to you!</p>
+      </div>
+
+      <div class="mem-small" style="--tilt: 6deg; --d: 2.5s">
+        <img src="images/bunbun.png" alt="" onerror="this.remove()">
+      </div>
+    </div>
+
+    <!-- BOTTOM: three boxes that appear one by one -->
+    <div class="mem-row">
+
+      <div class="mem-box mem-photo" style="--d: 4s">
+        <img src="images/monkey.png" alt="" onerror="this.remove()">
+      </div>
+
+      <div class="mem-box mem-video" style="--d: 6s">
+        <video src="videos/crashout.mp4" playsinline preload="metadata"></video>
+        <button class="play-btn" type="button" aria-label="play video">&#9654;</button>
+      </div>
+
+      <div class="mem-box mem-video" style="--d: 8s">
+        <video src="videos/nomnom.mp4" playsinline preload="metadata"></video>
+        <button class="play-btn" type="button" aria-label="play video">&#9654;</button>
+      </div>
+
+    </div>
   </main>
 
   <script src="music.js"></script>
@@ -28,7 +62,55 @@
     const bgm = document.getElementById('bgm');
     playMusic(bgm);
 
+    // ---- Videos: click to play / pause ----
+    const videos = [...document.querySelectorAll('.mem-video video')];
+    let musicWasOn = false;
+
+    function duckMusic() {
+      if (!bgm.paused) {
+        musicWasOn = true;
+        fadeTo(bgm, 0, 800);   // fades out, then pauses
+      }
+    }
+
+    function restoreMusic() {
+      if (musicWasOn && videos.every(v => v.paused)) {
+        musicWasOn = false;
+        bgm.play().then(() => fadeTo(bgm, MUSIC_VOLUME, 1500)).catch(() => {});
+      }
+    }
+
+    document.querySelectorAll('.mem-video').forEach(box => {
+      const v = box.querySelector('video');
+      const btn = box.querySelector('.play-btn');
+
+      box.addEventListener('click', () => {
+        if (v.paused) {
+          videos.forEach(o => { if (o !== v) o.pause(); });   // one at a time
+          v.play();
+        } else {
+          v.pause();
+        }
+      });
+
+      v.addEventListener('play', () => {
+        box.classList.add('playing');
+        duckMusic();
+      });
+      v.addEventListener('pause', () => {
+        box.classList.remove('playing');
+        restoreMusic();
+      });
+      v.addEventListener('ended', () => {
+        box.classList.remove('playing');
+        v.currentTime = 0;
+        restoreMusic();
+      });
+    });
+
+    // ---- Back to the cards page ----
     document.getElementById('backBtn').addEventListener('click', () => {
+      videos.forEach(v => v.pause());
       document.body.classList.add('leaving');
       fadeTo(bgm, 0, 1200);
       setTimeout(() => {
