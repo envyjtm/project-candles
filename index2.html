@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    try {
+      if (sessionStorage.getItem('unlocked') !== '1') location.replace('index.html');
+    } catch (e) {}
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>happy bday princess! <3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="candles.css">
+</head>
+<body class="unlocked">
+  <audio id="bgm" src="music/marias1.mp3" preload="auto"></audio>
+
+  <button class="back-btn" id="backBtn">press to go back</button>
+
+  <main class="hero page2">
+    <p class="top-text"></p>
+
+    <div class="cards">
+      <a class="card card-left" href="friends.html">
+        <div class="card-art"><img src="images/friends.jpg" alt="friends"></div>
+        <h3>friends >_<</h3>
+      </a>
+
+      <a class="card card-mid" href="chani.html">
+        <div class="card-art"><img src="images/chani.png" alt="friends"></div>
+        <h3>us <3</h3>
+      </a>
+
+      <a class="card card-right" href="memories.html">
+        <div class="card-art"><img src="images/memories.png" alt="memories"></div>
+        <h3>memories ^_^</h3>
+      </a>
+    </div>
+
+    <p class="big-text">hai baby, happy birthday!</p>
+    <p class="bottom-text">i spent some time compilings things your best friends want to tell you! click whichever card and i hope you enjoy (:</p>
+  </main>
+
+  <script src="music.js"></script>
+  <script>
+    const bgm = document.getElementById('bgm');
+    playMusic(bgm);
+
+    // Fade everything out, then go to the next page
+    function leaveTo(url, ms) {
+      document.body.classList.add('leaving');
+      fadeTo(bgm, 0, ms - 100);
+      setTimeout(() => {
+        saveMusicTime(bgm);
+        window.location.href = url;
+      }, ms);
+    }
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      leaveTo('birthday.html', 1300);
+    });
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', e => {
+        e.preventDefault();
+        leaveTo(card.getAttribute('href'), 1300);
+      });
+    });
+
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) document.body.classList.remove('leaving');
+    });
+  </script>
+</body>
+</html>

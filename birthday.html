@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    // Send her back to the lock screen if she hasn't unlocked yet
+    try {
+      if (sessionStorage.getItem('unlocked') !== '1') location.replace('index.html');
+    } catch (e) {}
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="candles.css">
+</head>
+<body class="unlocked fade-from-black">
+  <audio id="bgm" src="music/marias1.mp3" preload="auto"></audio>
+
+  <div class="party" id="party" aria-hidden="true"></div>
+
+  <main class="hero">
+    <p class="small">HAPPYYYY 19TH BIRTHDAYY TOOOOOO MY PRINCESS</p>
+    <h1 id="name">mary baby (:</h1>
+    <button class="next-btn" id="nextBtn">click here!!</button>
+  </main>
+
+  <script src="music.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

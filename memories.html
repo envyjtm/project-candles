@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    try {
+      if (sessionStorage.getItem('unlocked') !== '1') location.replace('index.html');
+    } catch (e) {}
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="candles.css">
+</head>
+<body class="unlocked">
+  <audio id="bgm" src="music/marias1.mp3" preload="auto"></audio>
+
+  <button class="back-btn" id="backBtn">click to go back beb</button>
+
+  <main class="hero">
+    <h1>memories</h1>
+  </main>
+
+  <script src="music.js"></script>
+  <script>
+    const bgm = document.getElementById('bgm');
+    playMusic(bgm);
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      document.body.classList.add('leaving');
+      fadeTo(bgm, 0, 1200);
+      setTimeout(() => {
+        saveMusicTime(bgm);
+        window.location.href = 'index2.html';
+      }, 1300);
+    });
+
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) document.body.classList.remove('leaving');
+    });
+  </script>
+</body>
+</html>
